@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বটে কাজ চলছে | সিস্টেম মেইনটেনেন্স</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bengali Google Font: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Base Setup */
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #05050a;
+            color: #f8fafc;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Ambient Aurora Blobs Animation */
+        @keyframes blob-float-1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.95); }
+        }
+        @keyframes blob-float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-50px, 40px) scale(1.08); }
+            66% { transform: translate(35px, -45px) scale(0.92); }
+        }
+        @keyframes blob-float-3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(25px, 25px) scale(1.12); }
+        }
+
+        .aurora-1 {
+            animation: blob-float-1 14s ease-in-out infinite;
+        }
+        .aurora-2 {
+            animation: blob-float-2 18s ease-in-out infinite;
+        }
+        .aurora-3 {
+            animation: blob-float-3 16s ease-in-out infinite;
+        }
+
+        /* Bot Avatar Floating Animation */
+        @keyframes float-bot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .bot-float {
+            animation: float-bot 4s ease-in-out infinite;
+        }
+
+        /* Rotating Energy Rings & Gears */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-reverse-slow {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .ring-spin {
+            transform-origin: center;
+            animation: spin-slow 16s linear infinite;
+        }
+        .ring-spin-reverse {
+            transform-origin: center;
+            animation: spin-reverse-slow 12s linear infinite;
+        }
+        .gear-spin {
+            transform-origin: center;
+            animation: spin-slow 8s linear infinite;
+        }
+
+        /* Glowing Eyes Pulse */
+        @keyframes eye-blink {
+            0%, 92%, 100% { transform: scaleY(1); opacity: 1; }
+            96% { transform: scaleY(0.1); opacity: 0.7; }
+        }
+        .bot-eyes {
+            transform-origin: center 98px;
+            animation: eye-blink 4.5s infinite;
+        }
+
+        /* Core Pulse */
+        @keyframes core-pulse {
+            0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.8)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.9)); }
+        }
+        .ai-core-glow {
+            animation: core-pulse 2.5s ease-in-out infinite;
+        }
+
+        /* Indeterminate Glowing Wave Bar (No numbers/percentages) */
+        @keyframes shimmer-wave {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(250%); }
+        }
+        .wave-bar-inner {
+            animation: shimmer-wave 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        /* Subtle Dot Wave for Status */
+        @keyframes dot-bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1.1); opacity: 1; }
+        }
+        .dot-1 { animation: dot-bounce 1.4s infinite ease-in-out both; animation-delay: -0.32s; }
+        .dot-2 { animation: dot-bounce 1.4s infinite ease-in-out both; animation-delay: -0.16s; }
+        .dot-3 { animation: dot-bounce 1.4s infinite ease-in-out both; }
+
+        /* Cyber Grid Overlay */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(15, 17, 30, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Floating Particles Canvas */
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative selection:bg-cyan-500/30 selection:text-cyan-200 p-4 sm:p-6">
+
+    <!-- Ambient Cyber Grid -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+    <!-- Ambient Moving Aurora Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Cyan Glow Blob -->
+        <div class="aurora-1 absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-cyan-500/20 blur-[100px]"></div>
+        <!-- Electric Purple Glow Blob -->
+        <div class="aurora-2 absolute -bottom-24 -right-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-purple-600/25 blur-[110px]"></div>
+        <!-- Deep Indigo Glow Blob -->
+        <div class="aurora-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-indigo-600/15 blur-[90px]"></div>
+    </div>
+
+    <!-- Subtle Floating Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Main Centered Glassmorphism Card -->
+    <main class="relative z-10 w-full max-w-lg mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center flex flex-col items-center relative overflow-hidden">
+            
+            <!-- Subtle Top Highlight Glow Line -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
+
+            <!-- Status Badge with Pulsing Dot -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-cyan-400/20 backdrop-blur-md mb-6 shadow-[0_0_20px_rgba(34,211,238,0.1)]">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-medium tracking-wide text-cyan-100/90">
+                    সিস্টেম মেইনটেনেন্স চলছে
+                </span>
+            </div>
+
+            <!-- Centerpiece Animated Futuristic Bot & Rotating Rings SVG -->
+            <div class="relative w-48 h-48 sm:w-56 sm:h-56 mb-4 flex items-center justify-center">
+                <!-- Background Radial Core Glow -->
+                <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-500/20 to-purple-500/20 blur-2xl animate-pulse"></div>
+
+                <svg viewBox="0 0 220 220" class="w-full h-full relative z-10 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="neonCyanPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#22d3ee" />
+                            <stop offset="50%" stop-color="#818cf8" />
+                            <stop offset="100%" stop-color="#c084fc" />
+                        </linearGradient>
+                        <linearGradient id="botBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#1e293b" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+
+                    <!-- Outer Dashed Rotating Energy Ring -->
+                    <circle class="ring-spin" cx="110" cy="110" r="96" stroke="url(#neonCyanPurple)" stroke-width="1.5" stroke-dasharray="18 10 4 10" stroke-opacity="0.65" />
+                    
+                    <!-- Inner Reverse-Rotating Tech Ring -->
+                    <circle class="ring-spin-reverse" cx="110" cy="110" r="82" stroke="#22d3ee" stroke-width="1" stroke-dasharray="6 14" stroke-opacity="0.4" />
+
+                    <!-- Small Floating Gear (Top Right) -->
+                    <g transform="translate(168, 42)">
+                        <g class="gear-spin">
+                            <path d="M0,-12 L3,-12 L4,-8 L7,-7 L10,-10 L12,-7 L9,-4 L10,-1 L14,0 L14,3 L10,4 L9,7 L12,10 L10,12 L7,9 L4,10 L3,14 L0,14 L-1,10 L-4,9 L-7,12 L-10,10 L-7,7 L-8,4 L-12,3 L-12,0 L-8,-1 L-7,-4 L-10,-7 L-7,-10 L-4,-7 L-1,-8 Z" 
+                                  fill="rgba(34, 211, 238, 0.15)" stroke="#22d3ee" stroke-width="1.2" transform="scale(0.85)" />
+                            <circle cx="0" cy="0" r="3" fill="#05050a" stroke="#22d3ee" stroke-width="1.2" />
+                        </g>
+                    </g>
+
+                    <!-- Small Floating Gear (Bottom Left) -->
+                    <g transform="translate(46, 165)">
+                        <g class="ring-spin-reverse">
+                            <path d="M0,-10 L2.5,-10 L3.5,-7 L6,-6 L8.5,-8.5 L10,-6 L7.5,-3.5 L8.5,-1 L11.5,0 L11.5,2.5 L8.5,3.5 L7.5,6 L10,8.5 L8.5,10 L6,7.5 L3.5,8.5 L2.5,11.5 L0,11.5 L-1,8.5 L-3.5,7.5 L-6,10 L-8.5,8.5 L-6,6 L-7,3.5 L-10,2.5 L-10,0 L-7,-1 L-6,-3.5 L-8.5,-6 L-6,-8.5 L-3.5,-6 L-1,-7 Z" 
+                                  fill="rgba(192, 132, 252, 0.15)" stroke="#c084fc" stroke-width="1.2" transform="scale(0.8)" />
+                            <circle cx="0" cy="0" r="2.5" fill="#05050a" stroke="#c084fc" stroke-width="1.2" />
+                        </g>
+                    </g>
+
+                    <!-- Floating Futuristic Bot Avatar -->
+                    <g class="bot-float">
+                        <!-- Antenna Stem -->
+                        <line x1="110" y1="68" x2="110" y2="50" stroke="url(#neonCyanPurple)" stroke-width="3" stroke-linecap="round" />
+                        <!-- Pulsing Antenna Orb -->
+                        <circle class="ai-core-glow" cx="110" cy="45" r="6" fill="#22d3ee" />
+
+                        <!-- Left & Right Ears / Audio Sensors -->
+                        <rect x="58" y="88" width="10" height="26" rx="5" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5" />
+                        <rect x="152" y="88" width="10" height="26" rx="5" fill="#1e293b" stroke="#c084fc" stroke-width="1.5" />
+
+                        <!-- Bot Head Frame -->
+                        <rect x="66" y="68" width="88" height="68" rx="26" fill="url(#botBodyGrad)" stroke="url(#neonCyanPurple)" stroke-width="2.5" />
+                        
+                        <!-- Dark Glass Visor Screen -->
+                        <rect x="76" y="80" width="68" height="42" rx="16" fill="#05070e" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+                        <!-- Glowing Animated Eyes -->
+                        <g class="bot-eyes" filter="url(#glow)">
+                            <rect x="90" y="92" width="12" height="16" rx="6" fill="#22d3ee" />
+                            <rect x="118" y="92" width="12" height="16" rx="6" fill="#22d3ee" />
+                        </g>
+
+                        <!-- Lower Neck Connector -->
+                        <rect x="96" y="136" width="28" height="10" rx="4" fill="#1e293b" stroke="rgba(129, 140, 248, 0.5)" stroke-width="1.5" />
+
+                        <!-- Small Futuristic Chest Core -->
+                        <path d="M84 148 H136 C142 148 146 154 144 160 L138 172 C136 175 132 177 128 177 H92 C88 177 84 175 82 172 L76 160 C74 154 78 148 84 148 Z" fill="url(#botBodyGrad)" stroke="url(#neonCyanPurple)" stroke-width="2" />
+                        <circle class="ai-core-glow" cx="110" cy="162" r="6" fill="url(#neonCyanPurple)" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Main Bengali Heading -->
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3 bg-gradient-to-r from-cyan-300 via-indigo-200 to-purple-300 bg-clip-text text-transparent">
+                বটে কাজ চলছে!
+            </h1>
+
+            <!-- Description Text -->
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-sm mx-auto mb-8 font-normal">
+                আমরা বটটিকে আরও উন্নত ও দ্রুত করার কাজ করছি। খুব শীঘ্রই আমরা নতুন আপডেট নিয়ে ফিরে আসছি। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।
+            </p>
+
+            <!-- Glowing Indeterminate Loading Wave Bar (NO percentages or numbers) -->
+            <div class="w-full max-w-xs flex flex-col items-center gap-3">
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden relative shadow-inner">
+                    <div class="wave-bar-inner absolute top-0 left-0 h-full w-2/5 rounded-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 shadow-[0_0_12px_rgba(34,211,238,0.8)]"></div>
+                </div>
+                
+                <!-- Subtle Live Status Label -->
+                <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cyan-300/80 tracking-wide">
+                    <span>লাইভ আপগ্রেড চলছে</span>
+                    <span class="flex items-center gap-1 ml-0.5">
+                        <span class="w-1 h-1 rounded-full bg-cyan-300 dot-1"></span>
+                        <span class="w-1 h-1 rounded-full bg-indigo-300 dot-2"></span>
+                        <span class="w-1 h-1 rounded-full bg-purple-300 dot-3"></span>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Subtle Particle Background Script -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let width, height;
+
+            // Resize canvas to match viewport
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            // Initialize soft floating glowing particles
+            function createParticles() {
+                particles = [];
+                const count = Math.min(35, Math.floor((width * height) / 28000));
+                const colors = ['rgba(34, 211, 238, ', 'rgba(168, 85, 247, ', 'rgba(129, 140, 248, '];
+                
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 2 + 0.8,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: (Math.random() - 0.5) * 0.25,
+                        alpha: Math.random() * 0.5 + 0.15,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            // Animation loop
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Wrap smoothly around edges
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+
+            window.onload = function () {
+                resize();
+                createParticles();
+                animate();
+            };
+        })();
+    </script>
+</body>
+</html>
